@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTech Gym - Terem & Webshop</title>
+    <link rel="stylesheet" href="stilus.css">
+    <!-- FontAwesome az ikonokhoz -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- FEJLÉC ÉS NAVIGÁCIÓ -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo" onclick="showTab('home')">
+                <span class="logo-box">F</span>
+                <h2>FIT<span>TECH</span> GYM</h2>
+            </div>
+
+            <nav>
+                <button onclick="showTab('home')" class="nav-btn active" id="btn-home">Kezdőlap</button>
+                <button onclick="scrollToSection('passes')" class="nav-btn">Bérletek</button>
+                <button onclick="showTab('webshop')" class="nav-btn" id="btn-webshop">Webshop</button>
+                <button onclick="showTab('gallery')" class="nav-btn" id="btn-gallery">Galéria</button>
+                <button onclick="showTab('contact')" class="nav-btn" id="btn-contact">Kapcsolat</button>
+            </nav>
+
+            <div class="user-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </button>
+                <div id="login-container">
+                    <button class="btn-primary" onclick="openLoginModal()">Bejelentkezés</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FŐ TARTALOM -->
+    <main class="container">
+
+        <!-- 1. KEZDŐLAP -->
+        <section id="tab-home" class="tab-content">
+            <div class="hero">
+                <h1>Döntsd meg a <br><span>saját korlátaid</span></h1>
+                <p>Csúcskategóriás géppark, digitális beléptetés és zártkörű tagi webshop.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('passes')">Bérletet veszek</button>
+                    <button class="btn-secondary" onclick="showTab('gallery')">Galéria megtekintése</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><h3>1500 m²</h3><p>Edzőterület</p></div>
+                <div class="stat-card"><h3>25+</h3><p>Profi Edzőgép</p></div>
+                <div class="stat-card"><h3>10+</h3><p>Személyi Edző</p></div>
+                <div class="stat-card"><h3>0-24</h3><p>Belépés</p></div>
+            </div>
+
+            <!-- Bérletek -->
+            <div id="passes" class="section-title">
+                <h2>Válassz <span>Bérletet</span></h2>
+                <p>Vásárold meg bérleted online néhány kattintással!</p>
+            </div>
+
+            <div class="passes-grid">
+                <div class="card">
+                    <h3>Napijegy</h3>
+                    <p class="price">2 990 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Egyszeri belépés</li>
+                        <li><i class="fa-solid fa-check"></i> Teljes géppark</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="addToCart('Napijegy', 2990)">Megveszem</button>
+                </div>
+
+                <div class="card highlighted">
+                    <span class="badge">Legnépszerűbb</span>
+                    <h3>Havi Bérlet</h3>
+                    <p class="price">16 990 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Korlátlan belépés 30 napig</li>
+                        <li><i class="fa-solid fa-check"></i> Szauna használat</li>
+                    </ul>
+                    <button class="btn-primary" onclick="addToCart('Havi Bérlet', 16990)">Megveszem</button>
+                </div>
+
+                <div class="card">
+                    <h3>Éves VIP Bérlet</h3>
+                    <p class="price">159 900 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Korlátlan belépés 365 napig</li>
+                        <li><i class="fa-solid fa-check"></i> 2 db Személyi edzés ajándékba</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="addToCart('Éves VIP Bérlet', 159900)">Megveszem</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WEBSHOP -->
+        <section id="tab-webshop" class="tab-content hidden">
+            <!-- Zárolt képernyő ha nincs belépve -->
+            <div id="webshop-locked" class="locked-box">
+                <i class="fa-solid fa-lock icon-big"></i>
+                <h2>Zártkörű Tagi Webshop</h2>
+                <p>A vásárláshoz be kell jelentkezned!</p>
+                <button class="btn-primary" onclick="openLoginModal()">Bejelentkezés</button>
+            </div>
+
+            <!-- Termékek ha be van lépve -->
+            <div id="webshop-content" class="hidden">
+                <div class="section-title">
+                    <h2>FitTech <span>Store</span></h2>
+                </div>
+                <div id="products-grid" class="products-grid">
+                    <!-- JS tölti fel -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALÉRIA -->
+        <section id="tab-gallery" class="tab-content hidden">
+            <div class="section-title">
+                <h2>FitTech <span>Galéria</span></h2>
+            </div>
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- JS tölti fel -->
+            </div>
+        </section>
+
+        <!-- 4. KAPCSOLAT -->
+        <section id="tab-contact" class="tab-content hidden">
+            <div class="section-title">
+                <h2>Elérhetőségek</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="card">
+                    <i class="fa-solid fa-location-dot icon-medium"></i>
+                    <h3>Cím</h3>
+                    <p>1051 Budapest, Fitness Sugárút 42.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-clock icon-medium"></i>
+                    <h3>Nyitvatartás</h3>
+                    <p>Hétfő - Vasárnap: 0-24h</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-envelope icon-medium"></i>
+                    <h3>Kapcsolat</h3>
+                    <p>info@fittechgym.hu<br>+36 1 234 5678</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALOK -->
+
+    <!-- Bejelentkezés Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h3>Bejelentkezés</h3>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Név:</label>
+                    <input type="text" id="user-name-input" required placeholder="Gipsz Jakab">
+                </div>
+                <div class="form-group">
+                    <label>E-mail:</label>
+                    <input type="email" required placeholder="teszt@gmail.com">
+                </div>
+                <button type="submit" class="btn-primary full-width">Belépés</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kosár Modal -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h3>Kosár tartalma</h3>
+            <div id="cart-items" class="cart-items">
+                <!-- JS tölti fel -->
+            </div>
+            <div class="cart-footer">
+                <p>Végösszeg: <strong id="cart-total">0 Ft</strong></p>
+                <button class="btn-primary full-width" onclick="checkout()">Rendelés leadása</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÁBLÉC -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 FitTech Gym - Technikusi Vizsgafeladat</p>
+        </div>
+    </footer>
+
+    <script src="kondi.js"></script>
+</body>
+</html>
